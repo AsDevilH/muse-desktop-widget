@@ -1,0 +1,220 @@
+{
+  "schema": 1,
+  "version": "1.5.0",
+  "updated_for": "muse-desktop-widget v1.5.0 公开示例版（默认形象元宝·抱纸箱；Windows x64 便携版）",
+  "note": "仓库预置公开 allowlist：逐文件相对路径 + 大小 + SHA-256。构建只复制并校验本清单内文件；禁止构建后自生成清单再扫自己。更新公开版内容时需由维护者显式更新本文件并提交。",
+  "entries": {
+    "LICENSE": {
+      "size": 1839,
+      "sha256": "50f6b55093408f9a44f07e65e92ca05fcc7b08e503da0210c0b811da202db1e2"
+    },
+    "LICENSES.chromium.html": {
+      "size": 5716797,
+      "sha256": "438eec3367c72097014af514ec0b7ddb3c8cc0830f7f699ab396931ed96ee888"
+    },
+    "chrome_100_percent.pak": {
+      "size": 568479,
+      "sha256": "d3bd0c80348ef27db06e1166f3bc2da9a3ceb18eb43ec1ea4a23bfc0fc613ab5"
+    },
+    "chrome_200_percent.pak": {
+      "size": 927818,
+      "sha256": "0627475518ecb15650c05a0c438ce27e84568739657f76ad6faf867b5d95ac4f"
+    },
+    "d3dcompiler_47.dll": {
+      "size": 4753864,
+      "sha256": "f5c95e919b4ffa1ac71049cd45b9f986d2965e6888395ca2806337985334fa56"
+    },
+    "docs/CODE_SIGNING.md": {
+      "size": 3553,
+      "sha256": "f2274399beb077a6d1ced17cb99c711baf2da42e9cd44a3399cf62d96c2e0ff8"
+    },
+    "docs/SIZE_EVALUATION.md": {
+      "size": 6569,
+      "sha256": "c550f8c665c45178790a2727744486cc088dca6c7bcaee3125c8da6eeacbbf5b"
+    },
+    "docs/manifest.example.json": {
+      "size": 544,
+      "sha256": "cd42010c873b089357695e34929d3f6bbfaaad5d27333abf860ca8948c12b3a4"
+    },
+    "docs/muse-todos.example.json": {
+      "size": 390,
+      "sha256": "fa08e318eae8ed6ffeea6a1bdec9de8f03b9c7b41bd989188fc3af34b8722ff3"
+    },
+    "docs/protocol.json": {
+      "size": 4845,
+      "sha256": "754fe6deebc629ed2f521d67495a1332e1fb86c8240bb466b82f45458aabec2d"
+    },
+    "docs/quota.example.json": {
+      "size": 144,
+      "sha256": "d08d49732f2a1bc1b5c5e704091e4f83cb2e068d5a3f7e16838c3c158edf1b8d"
+    },
+    "docs/todos-inbox.example.json": {
+      "size": 424,
+      "sha256": "be93fffd233337e3b1faff0d7101c9f0c7a74a2a6902b684b96c2510dda949fe"
+    },
+    "electron_wer.dll": {
+      "size": 425472,
+      "sha256": "fe6cf08d110d2abc9680d4474085d81f4bd3f07ff1bae2a386ca0c583b80f0a6"
+    },
+    "ffmpeg.dll": {
+      "size": 3098112,
+      "sha256": "8ce8a057f52a359d65c6a2c3400b1946cac6aea89bd12b66814382dfa5724698"
+    },
+    "icudtl.dat": {
+      "size": 10824576,
+      "sha256": "e1ed8f674bb8449731b79cae956042da59f9ecbd37c8d3f86586a22b4836e5b2"
+    },
+    "locales/en-US.pak": {
+      "size": 592299,
+      "sha256": "de43db43fe0072543ab225f6d762cce3656a1639bf9e25f371fe0e80d9eabba7"
+    },
+    "locales/zh-CN.pak": {
+      "size": 600080,
+      "sha256": "fe9644a1142b457ab63322f08dbd849ee9e05cad7bd49f64296204e6ce2fdefd"
+    },
+    "muse-desktop-widget.exe": {
+      "size": 251034112,
+      "sha256": "11721caee37b07f7dd582dc00518a10d92558c69c351062ce84b80f375fef2b2"
+    },
+    "resources.pak": {
+      "size": 13225326,
+      "sha256": "41e02f83c217a9b217fe83f12b83d5d3f87d27dbead8be4e119c7c9d322db4c1"
+    },
+    "resources/app/LICENSE": {
+      "size": 1839,
+      "sha256": "50f6b55093408f9a44f07e65e92ca05fcc7b08e503da0210c0b811da202db1e2"
+    },
+    "resources/app/package.json": {
+      "size": 230,
+      "sha256": "87c5b84a2cad97b075d2a03b7ea80f0749c34ca8d29a3a2828ed3e54bbae15df"
+    },
+    "resources/app/src/assets/icons/icon.ico": {
+      "size": 169684,
+      "sha256": "0ce5f26353457525251027cddf1f36d2257d186b42b067ed01130a8e100710d5"
+    },
+    "resources/app/src/assets/icons/icon.png": {
+      "size": 111101,
+      "sha256": "9105b0e788a359c1e5e8787a364873b6bbfdc2326f59727cdfc3a99d59472ad6"
+    },
+    "resources/app/src/assets/icons/set.txt": {
+      "size": 8,
+      "sha256": "1a3376a1e42e75f0d137b6a8baa4b46fad019cb3d13a6dccdd4d944903bd0791"
+    },
+    "resources/app/src/assets/icons/tray.png": {
+      "size": 3173,
+      "sha256": "20b5dc037e2ada351b735c3312654e4f26cc7b0e68ee460aa6dd274ad4aae514"
+    },
+    "resources/app/src/assets/icons/tray@2x.png": {
+      "size": 10600,
+      "sha256": "32a7877ac3b04e09ad03f4db1a7557adecb400a55359f6ceea714a65137850a4"
+    },
+    "resources/app/src/assets/packs/neutral/idle.mp4": {
+      "size": 699461,
+      "sha256": "ae234091655bddab38c70630369b0aa6d943e7f03b0be63ca11c5b19e937950f"
+    },
+    "resources/app/src/assets/packs/neutral/manifest.json": {
+      "size": 959,
+      "sha256": "b5af5be9ef69fff43f9c082d5dbef599e4ece28fa786810eec50b67e9ca1353a"
+    },
+    "resources/app/src/assets/packs/neutral/milestone.mp4": {
+      "size": 1157058,
+      "sha256": "36cb2fb8c563d9c84a4e664fc954046fc1e73ca93f41cd8d608c40704c51478b"
+    },
+    "resources/app/src/assets/packs/neutral/poster.webp": {
+      "size": 1188590,
+      "sha256": "fa1a3f6701cb581528c12465d87d5f0e0a0601062ecd90abb388155c12691b30"
+    },
+    "resources/app/src/assets/packs/neutral/waking.mp4": {
+      "size": 610341,
+      "sha256": "d7e12d1237060ffa441daaa48e6d6183d29434a9e797764d9309949ee0f234a1"
+    },
+    "resources/app/src/assets/packs/neutral/working.mp4": {
+      "size": 616823,
+      "sha256": "d506f4f12bde0b5750f21edcc5efa2e563429c437cc1c593cef03ba298b6d2f3"
+    },
+    "resources/app/src/config.js": {
+      "size": 11730,
+      "sha256": "e244f614bb561d7330e00b941a390748d70ad7308e33bdc5ccd77556abbc945d"
+    },
+    "resources/app/src/geometry.js": {
+      "size": 1445,
+      "sha256": "ee99b306f1939ac4d950b9932abce35a8156e6b65e7f5d78b7db5db0679e18ff"
+    },
+    "resources/app/src/library.js": {
+      "size": 47969,
+      "sha256": "c4ebc58cb5ff23e79819cbed13033557e07fabe45cdb4b554049f507d212dbd6"
+    },
+    "resources/app/src/main.js": {
+      "size": 100338,
+      "sha256": "747f4436da82e2e8ddc76e27ba87eea7b78a30928a6183c69283e02ab94aafff"
+    },
+    "resources/app/src/packs.js": {
+      "size": 28472,
+      "sha256": "310791b29accb94fd6a2c3637e07ef2f4346d4784f4e4999e0ede8a989c5bc0d"
+    },
+    "resources/app/src/preload.js": {
+      "size": 3276,
+      "sha256": "3137423d3d86a11402efd1ced892bd3a901d129991ca386d944f6824d4e33031"
+    },
+    "resources/app/src/quota.js": {
+      "size": 19059,
+      "sha256": "4ee7d725af669cd1c9725eccb77f0a42c84b03d4207818438b8a55660b141a00"
+    },
+    "resources/app/src/renderer/app.js": {
+      "size": 109227,
+      "sha256": "f6caaf5aacdf2f99462bbb42abaef08e69a456efca51d41df7ca378117a2fc4d"
+    },
+    "resources/app/src/renderer/index.html": {
+      "size": 17267,
+      "sha256": "a82a74d741b9cf267cb4e6f2e0acaf60a5f733ca283e490c6915f630b9c488f7"
+    },
+    "resources/app/src/renderer/style.css": {
+      "size": 40783,
+      "sha256": "c798516f5d2bf35fde21492949a3609159bdf7ec0848eeda62e8f77c892c805e"
+    },
+    "resources/app/src/shortcuts.js": {
+      "size": 3911,
+      "sha256": "8245d94dc5d2aad39e05df620ff07492b69209c643035c78f42bcfa7cffe1ced"
+    },
+    "resources/app/src/stats.js": {
+      "size": 3796,
+      "sha256": "48ba7c74a991ac94c6ce030c958dd99e6605fcf073d023f5ae2784b20ae7b92f"
+    },
+    "resources/app/src/syncpaths.js": {
+      "size": 3237,
+      "sha256": "bd5d32dcd8861ac4557ec06460526b66cac36e60a3aedaa2ae3a9f3df8e8f72c"
+    },
+    "resources/app/src/todos.js": {
+      "size": 61841,
+      "sha256": "4b6ad8abd417bd3a597efd6023e24b771f74aee891a627d209883edc15422dd0"
+    },
+    "snapshot_blob.bin": {
+      "size": 374568,
+      "sha256": "081686c6c738b405e125b88d0809ef8de4d88a1c4b2fbe07df585685d54f08f0"
+    },
+    "v8_context_snapshot.bin": {
+      "size": 753600,
+      "sha256": "0998a9990afa4a5c147649c1a1e698eb66b3a8429d674f9539b228ca661cf22d"
+    },
+    "version": {
+      "size": 6,
+      "sha256": "4e7cc74bb2402d1a77b79a4ac29a81cc53d813c9cdc2e11621f94ca9e9819b4d"
+    },
+    "vk_swiftshader.dll": {
+      "size": 5456896,
+      "sha256": "51a709fb29bf4db95d363f15217cca42918db1a7bcfce856616e77ef6c0a183b"
+    },
+    "vk_swiftshader_icd.json": {
+      "size": 106,
+      "sha256": "32d83ff113fef532a9f97e0d2831f8656628ab1c99e9060f0332b1532839afd9"
+    },
+    "vulkan-1.dll": {
+      "size": 957440,
+      "sha256": "3f489071006ba4e78cde976f74cea5a25ee76d4d318742bb15b03bd9ad3e2ae2"
+    },
+    "使用说明.txt": {
+      "size": 22586,
+      "sha256": "1fc1f2440a34a52a59e263e1fa8dd560c6142416f3f50ed857e5d54dddcea567"
+    }
+  }
+}

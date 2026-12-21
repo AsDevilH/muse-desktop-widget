@@ -1,0 +1,49 @@
+# dependencies
+node_modules/
+
+# build outputs
+dist/
+*.zip
+
+# local test / debug artifacts
+.testhome/
+.testhome*/
+.pkgtest/
+.e2e.log
+.smoke.log
+.testhome_e2e.log
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# ---------------------------------------------------------------------------
+# Personal assets & personal build defaults — MUST NOT be committed publicly
+# ---------------------------------------------------------------------------
+default-pack.json
+src/assets/packs/classic-avatar/
+src/assets/packs/*-personal/
+src/assets/packs/*-private/
+
+# P0-4: personal icon set (must never be committed) + make_icons.py generated outputs
+src/assets/personal/
+src/assets/icon.png
+src/assets/icon.ico
+src/assets/tray.png
+src/assets/tray@2x.png
+scripts/make_icons.py
+
+# Runtime files (never commit; app writes them to %LOCALAPPDATA% by default)
+config.json
+state.json
+stats.json
+quota.json
+quota-last-good.json
+data/
+todos/
+packs-cache/
+packs-local/
+exports/

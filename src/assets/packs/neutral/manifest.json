@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "neutral",
+  "name": "元宝·抱纸箱",
+  "version": "1.1.0",
+  "updated_at": "2026-12-20T18:25:00+08:00",
+  "description": "公开版默认形象：金元宝拟人抱纸箱 Q 版（原图 + 待机/专注/唤醒/庆祝四状态动态）",
+  "files": {
+    "poster": {
+      "file": "poster.webp",
+      "sha256": "fa1a3f6701cb581528c12465d87d5f0e0a0601062ecd90abb388155c12691b30"
+    },
+    "idle": {
+      "file": "idle.mp4",
+      "sha256": "ae234091655bddab38c70630369b0aa6d943e7f03b0be63ca11c5b19e937950f"
+    },
+    "working": {
+      "file": "working.mp4",
+      "sha256": "d506f4f12bde0b5750f21edcc5efa2e563429c437cc1c593cef03ba298b6d2f3"
+    },
+    "waking": {
+      "file": "waking.mp4",
+      "sha256": "d7e12d1237060ffa441daaa48e6d6183d29434a9e797764d9309949ee0f234a1"
+    },
+    "milestone": {
+      "file": "milestone.mp4",
+      "sha256": "36cb2fb8c563d9c84a4e664fc954046fc1e73ca93f41cd8d608c40704c51478b"
+    }
+  }
+}

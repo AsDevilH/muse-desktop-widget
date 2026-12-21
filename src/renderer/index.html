@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: file:; media-src 'self' file: data:; font-src 'self'; connect-src 'none'" />
+  <title>muse-desktop-widget</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="tier-standard">
+  <div id="root">
+    <!-- 贴边细条（收起时显示） -->
+    <button id="tab" class="tab" title="移入展开" aria-label="展开 muse-desktop-widget">
+      <span class="tab-dots"><i></i><i></i><i></i></span>
+      <span id="tabBadge" class="tab-badge" hidden>0</span>
+      <span id="tabDue" class="tab-due" hidden></span>
+    </button>
+
+    <!-- 卡片层（逻辑尺寸固定 340x492，整体按比例缩放） -->
+    <div id="cardWrap" class="card-wrap">
+      <div id="card" class="card">
+        <div id="stage" class="stage">
+          <img id="poster" class="poster" src="../assets/packs/neutral/poster.webp" alt="muse-desktop-widget 默认形象" draggable="false" />
+          <video id="vidA" class="layer" muted loop playsinline preload="auto" disablePictureInPicture></video>
+          <video id="vidB" class="layer" muted loop playsinline preload="auto" disablePictureInPicture></video>
+          <div id="packWarn" class="pack-warn" hidden>形象包已回退</div>
+
+          <div class="topbar">
+            <button id="chip" class="chip" title="点击切换 专注 / 休息">
+              <span class="dot"></span><span id="chipText">待机</span>
+            </button>
+            <div class="tools">
+              <button id="btnDress" class="icon-btn" title="换装（形象库小图抽屉）">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4.5 17l4.6-4.4 3.3 3.1 2.6-2.3 4.5 4"/>
+                </svg>
+              </button>
+              <button id="btnDemo" class="icon-btn" title="演示 / 勿扰模式（隐藏额度与待办标题）">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/>
+                </svg>
+              </button>
+              <button id="btnPin" class="icon-btn" title="置顶显示">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 4h6l-1 6 3.5 3.5H6.5L10 10 9 4z"/><path d="M12 13.5V20"/>
+                </svg>
+              </button>
+              <button id="btnGear" class="icon-btn" title="设置 / 形象包 / 统计">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3.1"/><path d="M12 3.2v2.2M12 18.6v2.2M3.2 12h2.2M18.6 12h2.2M5.8 5.8l1.6 1.6M16.6 16.6l1.6 1.6M18.2 5.8l-1.6 1.6M7.4 16.6l-1.6 1.6"/>
+                </svg>
+              </button>
+              <button id="btnCollapse" class="icon-btn" title="收起到屏幕边缘">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 12h16"/><path d="M9 8l-4 4 4 4"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="celebrate" class="celebrate" aria-hidden="true">
+            <span>✨</span><span>🤍</span><span>✨</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="time-row">
+            <div class="time-wrap">
+              <div id="time" class="time" role="button" tabindex="0" title="点击修改时长（00:01 - 599:59）">25:00</div>
+              <input id="timeInput" class="time-input" type="text" maxlength="7" inputmode="numeric" spellcheck="false" autocomplete="off" hidden />
+            </div>
+            <div class="actions">
+              <button id="btnReset" class="ghost-btn" title="重置当前计时">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>
+                </svg>
+              </button>
+              <button id="btnMain" class="main-btn" title="开始 / 暂停">
+                <svg id="icPlay" viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M8 5.2v13.6l11-6.8z"/></svg>
+                <svg id="icPause" class="ic-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- v1.4.1 计时运行中点击数字的轻提示（不进入编辑、不暂停计时） -->
+          <div id="timeHint" class="time-hint" role="status" aria-live="polite" hidden>暂停后可修改</div>
+
+          <div class="track"><div id="tFill" class="tfill"></div></div>
+
+          <div class="mid-row">
+            <div class="tabs">
+              <button id="tabFocus" class="tab-pill" title="切换到专注">专注</button>
+              <button id="tabBreak" class="tab-pill" title="切换到休息">休息</button>
+            </div>
+            <div id="cycle" class="cycle"></div>
+          </div>
+
+          <!-- v1.3 主窗口直显待办（标准档 3 行 / 紧凑档 1 行 + 还有 N 条；勾选直接完成） -->
+          <section id="todoBox" class="todo-box" aria-label="今日待办">
+            <div id="todoRows" class="todo-rows"></div>
+            <div id="todoEmptyLine" class="todo-empty-line" hidden>今日待办已清空</div>
+            <button id="todoAll" class="todo-all" title="打开全部待办">
+              <span id="todoAllText">全部待办</span>
+              <span id="todoMore" class="todo-more" hidden></span>
+              <span id="todoAllDue" class="todo-due-tag" hidden>到期</span>
+            </button>
+          </section>
+
+          <!-- 额度 -->
+          <div class="quota" id="quota">
+            <div class="q-head">
+              <span class="q-title">MUSE 额度<span id="qPlan" class="q-plan"></span>
+                <button id="btnQuotaRefresh" class="q-rot" title="手动刷新额度">
+                  <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4.5h-4.5"/></svg>
+                </button>
+              </span>
+              <span id="qUsed" class="q-used">—</span>
+            </div>
+            <div class="q-track"><div id="qFill" class="q-fill"></div></div>
+            <div class="q-foot">
+              <span id="qReset" class="q-left">重置 —</span>
+              <span id="qStale" class="q-stale" hidden>待更新</span>
+            </div>
+            <div class="q-foot q-foot-sub">
+              <span id="qUpdated" class="q-updated">刷新 —</span>
+              <span id="qSync" class="q-sync"></span>
+            </div>
+            <div id="qDemo" class="q-demo" hidden>演示模式 · 额度与待办信息已隐藏</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 今日待办抽屉 -->
+      <div id="drawer" class="overlay drawer" hidden>
+        <div class="ov-head">
+          <div class="ov-title">今日待办 <span id="drawerCount" class="ov-count">0</span></div>
+          <div class="ov-head-right">
+            <button id="btnTodosRefresh" class="mini-btn" title="立即重新读取待办文件">刷新</button>
+            <button id="btnDrawerClose" class="mini-btn ov-close" title="关闭">✕</button>
+          </div>
+        </div>
+        <div id="quickAdd" class="quick-add">
+          <input id="todoAddInput" class="fi" type="text" maxlength="120" placeholder="快速添加待办，Enter 保存" autocomplete="off" />
+          <select id="todoAddPriority" class="fi fi-sel" title="优先级">
+            <option value="normal">中</option>
+            <option value="high">高</option>
+            <option value="low">低</option>
+          </select>
+          <button id="btnTodoAdd" class="mini-btn primary">添加</button>
+        </div>
+        <div id="quickAddErr" class="quick-add-err hint err" hidden></div>
+        <div id="todoList" class="todo-list"></div>
+        <div class="ov-foot">
+          <span id="todoStatsFoot"></span>
+          <span id="todoSyncFoot"></span>
+        </div>
+      </div>
+
+      <!-- 换装抽屉（形象库只读小图列表） -->
+      <div id="dress" class="overlay dress" hidden>
+        <div class="ov-head">
+          <div class="ov-title">换装 <span id="dressCount" class="ov-count">0</span></div>
+          <div class="ov-head-right">
+            <button id="btnDressRefresh" class="mini-btn" title="重新扫描形象库与本地缓存">刷新</button>
+            <button id="btnDressLib" class="mini-btn" title="选择或更换形象库目录（只读）">形象库…</button>
+            <button id="btnDressClose" class="mini-btn ov-close" title="关闭">✕</button>
+          </div>
+        </div>
+        <div class="dress-tools">
+          <input id="dressSearch" class="fi dress-search" type="text" maxlength="60" placeholder="搜索形象名 / 文件夹名" autocomplete="off" spellcheck="false" />
+          <select id="dressSort" class="fi fi-sel dress-sort" title="排序方式">
+            <option value="updated">最近更新</option>
+            <option value="name">按名称</option>
+          </select>
+        </div>
+        <div id="dressErr" class="dress-err" hidden></div>
+        <div id="dressList" class="dress-list" role="listbox" aria-label="形象列表"></div>
+        <details id="dressPendingWrap" class="dress-pending-wrap" hidden>
+          <summary id="dressPendingSum">待选候选</summary>
+          <div id="dressPending" class="dress-pending"></div>
+        </details>
+        <div class="ov-foot">
+          <span id="dressFoot"></span>
+          <span id="dressFoot2"></span>
+        </div>
+      </div>
+
+      <!-- 设置面板 -->
+      <div id="settings" class="overlay settings" hidden>
+        <div class="ov-head">
+          <div class="ov-title">设置</div>
+          <button id="btnSettingsClose" class="mini-btn ov-close" title="关闭">✕</button>
+        </div>
+        <div class="set-body">
+          <div class="set-sec">
+            <div class="set-h">专注预设</div>
+            <div class="set-row presets">
+              <button class="chip-btn" id="preset25">25 / 5</button>
+              <button class="chip-btn" id="preset50">50 / 10</button>
+              <span class="hint">自定义：直接点击主界面时间数字修改</span>
+            </div>
+            <label class="chk"><input type="checkbox" id="optAutoNext" /> 一轮结束后自动开始下一阶段</label>
+            <label class="chk"><input type="checkbox" id="optLongBreak" /> 每 <input type="number" id="optLongEvery" class="num" min="1" max="12" step="1" /> 轮建议长休息 <input type="number" id="optLongMin" class="num num-wide" min="1" max="120" step="1" /> 分钟</label>
+          </div>
+
+          <div class="set-sec">
+            <div class="set-h">窗口与外观</div>
+            <label class="chk"><input type="checkbox" id="optAlwaysTop" /> 置顶显示</label>
+            <label class="chk"><input type="checkbox" id="optDock" /> 拖到屏幕边缘自动贴边收起</label>
+            <label class="chk"><input type="checkbox" id="optDemo" /> 演示 / 勿扰模式（隐藏额度与待办标题，暂停非紧急通知）</label>
+            <div class="set-row">
+              <button class="chip-btn" id="btnTierStd">标准档 340</button>
+              <button class="chip-btn" id="btnTierCmp">紧凑档 260</button>
+            </div>
+            <div class="hint" id="sizeHint"></div>
+          </div>
+
+          <div class="set-sec">
+            <div class="set-h">全局快捷键 <span class="hint">（可改，冲突自动回滚）</span></div>
+            <div class="sc-row"><span>显示 / 隐藏</span><input class="fi sc-input" id="scToggleVisible" type="text" /></div>
+            <div class="sc-row"><span>开始 / 暂停</span><input class="fi sc-input" id="scToggleTimer" type="text" /></div>
+            <div class="sc-row"><span>快速加待办</span><input class="fi sc-input" id="scQuickAdd" type="text" /></div>
+            <div class="set-row">
+              <button class="mini-btn primary" id="btnSaveShortcuts">保存快捷键</button>
+              <span class="hint" id="scHint"></span>
+            </div>
+            <label class="chk"><input type="checkbox" id="optAutoLaunch" /> 开机自启</label>
+          </div>
+
+          <div class="set-sec">
+            <div class="set-h">形象包 <span class="hint">（换装抽屉可从主界面或这里打开）</span></div>
+            <div id="packInfo" class="pack-info"></div>
+            <div class="set-row">
+              <select id="packSelect" class="fi fi-sel pack-sel"></select>
+              <button class="mini-btn primary" id="btnPackSwitch">切换</button>
+            </div>
+            <div class="set-row">
+              <button class="mini-btn primary" id="btnDressFromSettings">打开换装抽屉</button>
+              <button class="mini-btn" id="btnPackRefresh">刷新形象库</button>
+            </div>
+            <div class="set-row">
+              <button class="mini-btn" id="btnPackImport">导入 manifest 文件夹…</button>
+              <button class="mini-btn" id="btnPackLib">选择形象库文件夹…</button>
+              <button class="mini-btn" id="btnPackUseDetected" hidden>使用检测到的形象库</button>
+            </div>
+            <div class="hint hint-wrap" id="packLibHint"></div>
+          </div>
+
+          <div class="set-sec">
+            <div class="set-h">今日待办</div>
+            <div class="hint hint-wrap" id="todoDirHint"></div>
+            <div class="set-row">
+              <button class="mini-btn" id="btnTodoRefresh2">立即刷新待办</button>
+              <span class="hint" id="todoSyncHint"></span>
+            </div>
+          </div>
+
+          <!-- v1.4.2 Muse 同步目录（任意文件夹自动建 inputs/outputs；扁平结构优先，兼容旧任务包结构；热生效） -->
+          <div class="set-sec">
+            <div class="set-h">Muse 同步 <span class="hint">（额度 / 待办版本化快照，热生效）</span></div>
+            <div class="hint hint-wrap" id="syncDirHint"></div>
+            <div class="set-row">
+              <button class="mini-btn primary" id="btnSyncChoose">选择同步目录…</button>
+              <button class="mini-btn" id="btnSyncClear">清除</button>
+              <button class="mini-btn" id="btnSyncRefresh">重新读取</button>
+            </div>
+            <div class="hint hint-wrap" id="syncStatus"></div>
+            <div class="hint hint-wrap" id="syncErr"></div>
+          </div>
+
+          <div class="set-sec">
+            <div class="set-h">专注统计 <span class="hint" id="statsTodayHint"></span></div>
+            <div id="statsBars" class="stats-bars"></div>
+            <div class="set-row">
+              <button class="mini-btn" id="btnStatsExport">导出 CSV…</button>
+              <button class="mini-btn danger" id="btnStatsClear">清空统计</button>
+              <span class="hint" id="statsHint"></span>
+            </div>
+          </div>
+
+          <div class="set-sec">
+            <div class="set-h">MUSE 额度</div>
+            <div class="hint hint-wrap" id="quotaHint"></div>
+            <div class="set-row"><button class="mini-btn" id="btnQuotaRefresh2">立即刷新额度</button><span class="hint" id="quotaStatusHint"></span></div>
+          </div>
+
+          <div class="set-sec about">
+            <div class="set-h">关于</div>
+            <div class="hint hint-wrap" id="aboutHint"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 窗口边缘吸附手柄（拖动预览 scale，松手吸附最近档；双击右下角在两档间切换） -->
+    <div id="rzRight" class="rz rz-right" title="拖动预览尺寸，松手吸附到标准/紧凑档"></div>
+    <div id="rzBottom" class="rz rz-bottom" title="拖动预览尺寸，松手吸附到标准/紧凑档"></div>
+    <div id="rzBR" class="rz rz-br" title="拖动吸附档位；双击切换标准/紧凑档">
+      <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M13 6L6 13M13 10l-3 3"/></svg>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
