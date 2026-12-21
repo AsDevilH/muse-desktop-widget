@@ -27,6 +27,9 @@
   let prevDressOpen = false;
   let locateTodoId = null;
   let mainTodoLeaving = null;
+  // bg01：主卡待办行的最近一次 HTML 签名。定时 view 推送（计时运行时高频）若内容未变就不重建 DOM，
+  // 否则 mousedown→mouseup 之间按钮被 innerHTML 替换，真实鼠标单击的 click 事件会被吞掉（双击才生效）。
+  let lastMainRowsHtml = null;
   let dragPreviewScale = 1;
   let handoffScale = 0;
 
@@ -418,6 +421,12 @@
     const moreEl = $('todoMore');
     const dueEl = $('todoAllDue');
     if (!rowsEl || !v) return;
+    // 仅在行内容真正变化（增删/重排/标题/优先级/到期/专注中/淡出态）时重建行 DOM，保持勾选框节点稳定
+    const setMainRows = (html) => {
+      if (lastMainRowsHtml === html) return;
+      rowsEl.innerHTML = html;
+      lastMainRowsHtml = html;
+    };
     const demo = !!(v.cfg && v.cfg.demoMode);
     const tier = v.cfg && v.cfg.tier === 'compact' ? 'compact' : 'standard';
     const t = v.todo || { openCount: 0, dueCount: 0 };
@@ -428,7 +437,7 @@
     dueEl.textContent = `到期 ${t.dueCount}`;
     if (demo) {
       // 演示模式：不渲染待办行与勾选框，只显示打码计数（P1-13：不露准确条数）
-      rowsEl.innerHTML = '';
+      setMainRows('');
       rowsEl.hidden = true;
       emptyEl.hidden = true;
       box.classList.remove('is-empty');
@@ -438,7 +447,7 @@
       return;
     }
     if (!openCount) {
-      rowsEl.innerHTML = '';
+      setMainRows('');
       rowsEl.hidden = true;
       emptyEl.hidden = false;
       box.classList.add('is-empty');
@@ -453,7 +462,7 @@
     const sorted = mainTodoSorted(items, v.todo ? v.todo.activeId : null, now);
     const limit = tier === 'compact' ? 1 : 3;
     const shown = sorted.slice(0, limit);
-    rowsEl.innerHTML = shown.map((it) => {
+    const rowsHtml = shown.map((it) => {
       const active = v.todo && v.todo.activeId === it.id;
       const p = ['high', 'normal', 'low'].includes(it.priority) ? it.priority : 'normal';
       const due = mainDueLabel(it, now);
@@ -465,6 +474,7 @@
         ${due.text ? `<span class="mt-due ${due.cls}">${esc(due.text)}</span>` : ''}
       </div>`;
     }).join('');
+    setMainRows(rowsHtml);
     const restCount = openCount - shown.length;
     moreEl.hidden = restCount <= 0;
     moreEl.textContent = restCount > 0 ? `还有 ${restCount} 条` : '';

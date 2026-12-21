@@ -6,7 +6,7 @@
   python scripts/_ui.py cursor X Y                移动鼠标
   python scripts/_ui.py cursor                    打印当前鼠标位置
   python scripts/_ui.py shot out.png [x y w h] [scale]   截屏（可裁剪放大）
-  python scripts/_ui.py click X Y                 移动鼠标并左键单击
+  python scripts/_ui.py click X Y [holdMs]    移动鼠标并左键单击（holdMs 可选，按住时长，默认 50）
 """
 import ctypes
 import sys
@@ -57,7 +57,8 @@ def main():
         u.SetCursorPos(int(sys.argv[2]), int(sys.argv[3]))
         time.sleep(0.15)
         u.mouse_event(0x0002, 0, 0, 0, 0)
-        time.sleep(0.05)
+        hold = int(sys.argv[4]) / 1000.0 if len(sys.argv) >= 5 else 0.05
+        time.sleep(max(0.0, hold))
         u.mouse_event(0x0004, 0, 0, 0, 0)
     elif cmd == 'drag':
         x, y, dx, dy = map(int, sys.argv[2:6])

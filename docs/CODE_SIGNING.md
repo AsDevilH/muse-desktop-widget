@@ -52,9 +52,9 @@ Get-Content .\SHA256SUMS | ForEach-Object {
    - SmartScreen 误报：同一入口选择「Software developer / false positive」并附签名信息。
    - 同时在 README 显著位置写明「非官方个人项目」与 SHA256 校验方法。
 
-## 三、当前版本的实际状态（v1.5.0）
+## 三、当前版本的实际状态（v1.5.1）
 
-- exe 已通过 `rcedit` 写入图标、产品名、版本号 `1.5.0.0`、CompanyName
+- exe 已通过 `rcedit` 写入图标、产品名、版本号 `1.5.1.0`、CompanyName
   `Muse Desktop Widget (Unofficial)`，`requestedExecutionLevel = asInvoker`；公开版写入默认形象图标/海报（元宝·抱纸箱），个人版写入个人图标与经典包。
 - **未签名**：`Get-AuthenticodeSignature` 返回 `NotSigned` 属预期；SmartScreen 提示按第一节处理。
 - 依赖库（Electron/Chromium）许可文件保留在程序目录 `LICENSES.chromium.html`。

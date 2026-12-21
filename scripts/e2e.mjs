@@ -6,7 +6,7 @@
 //         勾选淡出补位不重置计时；点击行开抽屉定位；空态；演示态只显打码计数）、
 //         演示态全面拦写（盲勾/托盘禁用/IPC 直调拒绝/载荷脱敏/设置隐藏统计与形象名）。
 //       + v1.4.2+：同步目录扁平结构优先（inputs/outputs 自动创建、旧结构兼容、
-//         不可写报错不改配置、W10b 同 id 重现不回放旧 complete）；v1.5.0 改名 muse-desktop-widget。
+//         不可写报错不改配置、W10b 同 id 重现不回放旧 complete）；v1.5.0 改名 muse-desktop-widget；v1.5.1 修复主卡待办真实单击被重绘吞掉（scripts/test_main_todo_click.mjs 专项回归）。
 import { spawn, execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -372,7 +372,7 @@ async function main() {
   let r = winRect();
   const initApp = await js(`window.muse.init().then((x) => ({ appVersion: x.appVersion, userDir: x.userDir }))`);
   check('A1 首屏：待机 + 00:06 + 标准档 340x576（窗口 364x600）+ 内置经典包 idle 播放', s.chip === '待机' && s.time === '00:06' && s.scale === '1' && s.tier === 'standard' && s.cardRect.w === 340 && Math.abs(s.cardRect.h - 576) <= 1 && s.video === 'idle.mp4' && d.pack.active.id === 'classic-avatar' && d.pack.active.origin === 'builtin' && r.w === 364 && r.h === 600, JSON.stringify({ time: s.time, video: s.video, pack: d.pack.active.id, tier: s.tier, card: s.cardRect, rect: r }));
-  check('A2 版本号 1.5.0 且数据分层：配置/状态/缓存均在用户数据目录，程序目录无运行文件', initApp.appVersion === '1.5.0' && fs.existsSync(path.join(HOME, 'config.json')) && fs.existsSync(path.join(HOME, 'state.json')) && fs.existsSync(path.join(HOME, 'data')) && !fs.existsSync(path.join(ROOT, 'state.json')) && !fs.existsSync(path.join(ROOT, 'config.json')) && !fs.existsSync(path.join(ROOT, 'data')), JSON.stringify(initApp));
+  check('A2 版本号 1.5.1 且数据分层：配置/状态/缓存均在用户数据目录，程序目录无运行文件', initApp.appVersion === '1.5.1' && fs.existsSync(path.join(HOME, 'config.json')) && fs.existsSync(path.join(HOME, 'state.json')) && fs.existsSync(path.join(HOME, 'data')) && !fs.existsSync(path.join(ROOT, 'state.json')) && !fs.existsSync(path.join(ROOT, 'config.json')) && !fs.existsSync(path.join(ROOT, 'data')), JSON.stringify(initApp));
   check('A3 快捷键默认全部注册成功', d.shortcuts.toggleVisible.registered && d.shortcuts.toggleTimer.registered && d.shortcuts.quickAdd.registered, JSON.stringify(d.shortcuts));
   check('A4 形象包缓存落用户数据目录（5 个媒体 + manifest）', (() => {
     const root = path.join(HOME, 'packs-cache', 'classic-avatar');

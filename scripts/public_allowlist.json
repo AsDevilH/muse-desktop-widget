@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "version": "1.5.0",
-  "updated_for": "muse-desktop-widget v1.5.0 公开示例版（默认形象元宝·抱纸箱；Windows x64 便携版）",
+  "version": "1.5.1",
+  "updated_for": "muse-desktop-widget v1.5.1 公开示例版（默认形象元宝·抱纸箱；Windows x64 便携版）",
   "note": "仓库预置公开 allowlist：逐文件相对路径 + 大小 + SHA-256。构建只复制并校验本清单内文件；禁止构建后自生成清单再扫自己。更新公开版内容时需由维护者显式更新本文件并提交。",
   "entries": {
     "LICENSE": {
@@ -26,7 +26,7 @@
     },
     "docs/CODE_SIGNING.md": {
       "size": 3553,
-      "sha256": "f2274399beb077a6d1ced17cb99c711baf2da42e9cd44a3399cf62d96c2e0ff8"
+      "sha256": "23627c5751a29573b90d96847c6dd9dc3f99cf199fb22d171fcd23278920d3d3"
     },
     "docs/SIZE_EVALUATION.md": {
       "size": 6569,
@@ -74,7 +74,7 @@
     },
     "muse-desktop-widget.exe": {
       "size": 251034112,
-      "sha256": "11721caee37b07f7dd582dc00518a10d92558c69c351062ce84b80f375fef2b2"
+      "sha256": "1e7ae888bed4e86b20af8e9feb1bc886b32f2e94e0558a43f4ca15d4591b5db4"
     },
     "resources.pak": {
       "size": 13225326,
@@ -86,7 +86,7 @@
     },
     "resources/app/package.json": {
       "size": 230,
-      "sha256": "87c5b84a2cad97b075d2a03b7ea80f0749c34ca8d29a3a2828ed3e54bbae15df"
+      "sha256": "58d476b97f2506c8502cbbe02c3df6e096529c4fd8b2b36330fd377a4b52b834"
     },
     "resources/app/src/assets/icons/icon.ico": {
       "size": 169684,
@@ -161,8 +161,8 @@
       "sha256": "4ee7d725af669cd1c9725eccb77f0a42c84b03d4207818438b8a55660b141a00"
     },
     "resources/app/src/renderer/app.js": {
-      "size": 109227,
-      "sha256": "f6caaf5aacdf2f99462bbb42abaef08e69a456efca51d41df7ca378117a2fc4d"
+      "size": 109840,
+      "sha256": "f62252f7918a2db623728ad09fe5b3b96523f8bdaf966cadf3540021d7cdabd0"
     },
     "resources/app/src/renderer/index.html": {
       "size": 17267,
@@ -213,8 +213,8 @@
       "sha256": "3f489071006ba4e78cde976f74cea5a25ee76d4d318742bb15b03bd9ad3e2ae2"
     },
     "使用说明.txt": {
-      "size": 22586,
-      "sha256": "1fc1f2440a34a52a59e263e1fa8dd560c6142416f3f50ed857e5d54dddcea567"
+      "size": 22791,
+      "sha256": "63db78f4dd002f85e024a1feb5dc5a978bc70440341b43ca73e56528b638a121"
     }
   }
 }

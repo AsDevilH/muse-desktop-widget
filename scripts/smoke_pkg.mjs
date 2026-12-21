@@ -194,7 +194,7 @@ async function run() {
     exeName: 'muse-desktop-widget.exe',
     home: homePersonal,
     port: 9444,
-    expect: { version: '1.5.0', packId: 'classic-avatar', origin: 'builtin', video: 'idle.mp4', videoWorking: 'working.mp4' },
+    expect: { version: '1.5.1', packId: 'classic-avatar', origin: 'builtin', video: 'idle.mp4', videoWorking: 'working.mp4' },
     shotPrefix: 'pkg',
   });
   const homePublic = path.join(PKG_BASE, 'home-public');
@@ -213,7 +213,7 @@ async function run() {
     exeName: 'muse-desktop-widget.exe',
     home: homePublic,
     port: 9445,
-    expect: { version: '1.5.0', packId: 'neutral', origin: 'builtin', video: 'idle.mp4', videoWorking: 'working.mp4' },
+    expect: { version: '1.5.1', packId: 'neutral', origin: 'builtin', video: 'idle.mp4', videoWorking: 'working.mp4' },
     shotPrefix: 'pub',
   });
 }

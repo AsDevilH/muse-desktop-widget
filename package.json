@@ -1,7 +1,7 @@
 {
   "name": "muse-desktop-widget",
   "productName": "muse-desktop-widget",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "muse-desktop-widget（桌面小浮窗）：番茄时钟 + 动态形象 + 额度进度条",
   "main": "src/main.js",
   "private": true,
@@ -9,7 +9,8 @@
     "start": "electron .",
     "pack": "python scripts/build.py",
     "pack:public": "python scripts/build.py --public",
-    "test": "node scripts/e2e.mjs"
+    "test": "node scripts/e2e.mjs",
+    "test:click": "node scripts/test_main_todo_click.mjs"
   },
   "devDependencies": {
     "electron": "45.8.1",
