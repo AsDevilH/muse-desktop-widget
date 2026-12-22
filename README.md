@@ -6,6 +6,16 @@
 
 > 非官方个人项目，与 Muse 及其关联方无关。默认形象「元宝·抱纸箱」为作者自家猫的拟人版。
 
+## 效果图
+
+<img width="360" alt="封面" src="https://github.com/user-attachments/assets/5384d210-696f-411e-9ee1-d52aa82c6346">
+<img width="360" alt="桌面全景" src="https://github.com/user-attachments/assets/5b5dd86d-7bf4-4c45-97b2-2fc530f9820c">
+<img width="360" alt="四状态" src="https://github.com/user-attachments/assets/ca411d08-8430-4e54-bd21-17835ae7e443">
+<img width="360" alt="待办勾选" src="https://github.com/user-attachments/assets/18f5381f-a437-4b74-9e1f-081f324c7653">
+<img width="360" alt="贴边收起" src="https://github.com/user-attachments/assets/da85ef45-900a-4a46-bd23-95b0b8913de7">
+<img width="360" alt="换装抽屉" src="https://github.com/user-attachments/assets/9da37add-1d7f-486f-a025-ca6344f1f221">
+<img width="360" alt="结尾" src="https://github.com/user-attachments/assets/400f000c-c7ce-436e-85e6-951faecbe3ce">
+
 ## 亮点
 
 - 🐱 **会动的形象**：待机 / 专注 / 休息 / 庆祝四状态，专注时陪你敲键盘，完成了举手庆祝
